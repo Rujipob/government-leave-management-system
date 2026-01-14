@@ -1,0 +1,137 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "Government Leave API",
+  "dateExported": "2026-01-13",
+  "version": "1.1",
+  "folders": [
+    {
+      "name": "Authentication",
+      "containerId": "",
+      "requests": [
+        {
+          "name": "Login",
+          "method": "POST",
+          "url": "http://localhost:5000/api/auth/login",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "type": "json",
+            "raw": "{\n  \"email\": \"admin@gov.go.th\",\n  \"password\": \"demo123456\"\n}"
+          }
+        },
+        {
+          "name": "Get Profile",
+          "method": "GET",
+          "url": "http://localhost:5000/api/auth/me",
+          "headers": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{token}}"
+            }
+          ]
+        },
+        {
+          "name": "Logout",
+          "method": "POST",
+          "url": "http://localhost:5000/api/auth/logout",
+          "headers": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{token}}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Health Check",
+      "containerId": "",
+      "requests": [
+        {
+          "name": "Health Check",
+          "method": "GET",
+          "url": "http://localhost:5000/health"
+        },
+        {
+          "name": "Root Endpoint",
+          "method": "GET",
+          "url": "http://localhost:5000/"
+        }
+      ]
+    },
+    {
+      "name": "Leave Types",
+      "containerId": "",
+      "requests": [
+        {
+          "name": "Get All Leave Types",
+          "method": "GET",
+          "url": "http://localhost:5000/api/leave-types",
+          "headers": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{token}}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Leave Requests",
+      "containerId": "",
+      "requests": [
+        {
+          "name": "Get My Leave Requests",
+          "method": "GET",
+          "url": "http://localhost:5000/api/leave-requests",
+          "headers": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{token}}"
+            }
+          ]
+        },
+        {
+          "name": "Create Leave Request",
+          "method": "POST",
+          "url": "http://localhost:5000/api/leave-requests",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer {{token}}"
+            }
+          ],
+          "body": {
+            "type": "json",
+            "raw": "{\n  \"leave_type_id\": \"<uuid>\",\n  \"start_date\": \"2025-02-01\",\n  \"end_date\": \"2025-02-02\",\n  \"reason\": \"ป่วยเป็นไข้หวัด มีอาการไอ เจ็บคอ ปวดศีรษะ\",\n  \"contact_address\": \"123/45 ถ.พระราม 4 แขวงพระโขนง เขตคลองเตย กรุงเทพฯ 10110\",\n  \"contact_phone\": \"0812345678\"\n}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "containerId": "",
+      "requests": [
+        {
+          "name": "Get All Users (Admin)",
+          "method": "GET",
+          "url": "http://localhost:5000/api/users",
+          "headers": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{token}}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
